@@ -1,90 +1,27 @@
-/* Cherry Blossom DualSense — Gamepad Viewer custom CSS
-   Hosted for OBS Browser Source. Designed as a translucent sakura/pink accent skin.
+/* Sakura accents for GamePad Viewer's built-in PlayStation 4 skin.
+   The controller artwork and live input states come from GamePad Viewer itself.
+   This file only styles the existing controller; it does not draw a controller.
 */
-:root {
-  --sakura-pink: #f4a9c8;
-  --sakura-hot: #ff78ad;
-  --sakura-pale: #ffe2ee;
-  --sakura-ink: #211923;
-  --sakura-glow: rgba(255, 143, 190, .45);
-}
-
-/* Transparent canvas for OBS */
 html, body {
   background: transparent !important;
   overflow: hidden !important;
 }
 
-/* Main controller shell */
-.controller, .controller.ds4, .controller.ps5 {
-  filter: drop-shadow(0 0 10px var(--sakura-glow));
+/* GamePad Viewer adds .edit when editcss= is loaded. */
+.edit {
+  filter: drop-shadow(0 0 7px rgba(244, 169, 200, .42));
 }
 
-/* Buttons */
-.controller .button,
-.controller .face,
-.controller .bumper,
-.controller .trigger,
-.controller .touchpad,
-.controller .dpad,
-.controller .stick {
-  transition: filter .12s ease, background-color .12s ease, opacity .12s ease;
-}
-
-/* Active / pressed controls — cover common Gamepad Viewer class names */
-.controller .button.pressed,
-.controller .button.active,
-.controller .pressed,
-.controller .active {
-  filter: brightness(1.45) drop-shadow(0 0 7px var(--sakura-hot)) !important;
-}
-
-/* Pink accent treatment for common DualShock / DualSense control elements */
-.controller.ds4 .button,
-.controller.ps5 .button,
-.controller.ds4 .bumper,
-.controller.ps5 .bumper,
-.controller.ds4 .trigger,
-.controller.ps5 .trigger {
-  --button-color: var(--sakura-pink);
-}
-
-/* Sticks and touchpad */
-.controller .stick,
-.controller .stick-bound,
-.controller .touchpad {
-  filter: drop-shadow(0 0 4px rgba(244,169,200,.28));
-}
-
-/* Decorative drifting blossom petals */
-body::before,
-body::after {
-  content: "✿   ✧       ❀       ✿";
-  position: fixed;
-  z-index: 9999;
-  pointer-events: none;
-  color: var(--sakura-pale);
-  opacity: .72;
-  font-size: 19px;
-  letter-spacing: 22px;
-  text-shadow: 0 0 8px var(--sakura-glow);
-  white-space: nowrap;
-  animation: sakura-drift 13s linear infinite;
-}
-body::before { top: 8%; left: -35%; }
-body::after {
-  top: 68%;
-  left: -50%;
-  font-size: 14px;
-  opacity: .48;
-  animation-duration: 19s;
-  animation-delay: -7s;
-}
-@keyframes sakura-drift {
-  from { transform: translate3d(0,-8px,0) rotate(-8deg); }
-  to   { transform: translate3d(150vw,42px,0) rotate(18deg); }
+/* Soft sakura glow on controls while pressed. */
+.edit .pressed,
+.edit .button.pressed,
+.edit .button.active,
+.edit .trigger.pressed,
+.edit .stick.pressed {
+  filter: brightness(1.18) drop-shadow(0 0 5px rgba(255, 120, 173, .78)) !important;
+  transition: filter 100ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after { animation: none; }
+  .edit .pressed { transition: none; }
 }
