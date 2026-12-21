@@ -11,7 +11,7 @@ This is the first playable foundation, not a finished port. It deliberately does
 - A: interact
 - B: secondary action
 - X/Y: reserved for game actions
-- L/R: reserved for aiming/action modifiers
+- L/R: reserved for context actions / alternate interactions
 - Touchscreen: touch the on-screen interaction panel
 
 ## Build
