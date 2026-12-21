@@ -37,7 +37,7 @@ static bool isWall(float x, float y) {
 }
 
 static void drawRect(float x, float y, float w, float h, u32 color) {
-    C2D_DrawRectSolid(x, y, w, h, 0.0f, color);
+    C2D_DrawRectSolid(x, y, 0.5f, w, h, color);
 }
 
 static void drawText(const char *value, float x, float y, float scale, u32 color) {
@@ -81,8 +81,6 @@ static void renderWorld(void) {
 }
 
 static void renderLower(void) {
-    C2D_TargetClear(C2D_GetScreenTarget(GFX_BOTTOM, GFX_LEFT), C2D_Color32(13, 18, 21, 255));
-    C2D_SceneBegin(C2D_GetScreenTarget(GFX_BOTTOM, GFX_LEFT));
 
     drawRect(0, 0, 320, 34, C2D_Color32(31, 42, 45, 255));
     drawText("RAPTURE // STATUS", 12, 10, 0.58f, C2D_Color32(221, 205, 164, 255));
